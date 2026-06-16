@@ -1,4 +1,4 @@
-# TruthLens – Fake News Detector
+# NewsLens – Fake News Detector
 
 A full-stack fake news detection application with a shared frontend and two interchangeable backend implementations: **Flask** and **Django**.
 

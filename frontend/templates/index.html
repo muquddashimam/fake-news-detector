@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NewsLens – Fake News Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <!-- Ambient background grid -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-name">NewsLens</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#how">How it works</a>
+      <a href="#history">History</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">AI-Powered Verification</div>
+      <h1 class="hero-headline">
+        See through<br/>
+        <em>the noise.</em>
+      </h1>
+      <p class="hero-sub">Paste any news headline or article snippet. NewsLens analyses linguistic patterns, sentiment signals, and credibility markers to give you an instant verdict.</p>
+    </section>
+
+    <!-- Detector Card -->
+    <section class="detector-card" id="detector">
+      <div class="card-inner">
+        <label class="input-label" for="news-input">Paste your headline or article text</label>
+        <textarea
+          id="news-input"
+          class="news-input"
+          placeholder="e.g. 'Scientists confirm new vaccine shows 95% effectiveness in peer-reviewed trials…'"
+          rows="5"
+          maxlength="2000"
+        ></textarea>
+        <div class="input-footer">
+          <span class="char-count"><span id="char-num">0</span> / 2000</span>
+          <button class="analyze-btn" id="analyze-btn" onclick="analyzeNews()">
+            <span class="btn-text">Analyse</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="result-panel" id="result-panel" style="display:none;">
+          <div class="result-verdict" id="result-verdict">
+            <div class="verdict-icon" id="verdict-icon"></div>
+            <div class="verdict-text">
+              <div class="verdict-label" id="verdict-label"></div>
+              <div class="verdict-desc" id="verdict-desc"></div>
+            </div>
+          </div>
+          <div class="confidence-bar-wrap">
+            <div class="confidence-labels">
+              <span>Real</span>
+              <span>Fake</span>
+            </div>
+            <div class="confidence-track">
+              <div class="confidence-fill real" id="conf-real"></div>
+              <div class="confidence-fill fake" id="conf-fake"></div>
+            </div>
+            <div class="confidence-values">
+              <span id="conf-real-val"></span>
+              <span id="conf-fake-val"></span>
+            </div>
+          </div>
+          <div class="signal-grid" id="signal-grid"></div>
+        </div>
+
+        <!-- Error Panel -->
+        <div class="error-panel" id="error-panel" style="display:none;">
+          <span class="error-icon">!</span>
+          <span id="error-message"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how">
+      <div class="section-header">
+        <div class="section-eyebrow">Methodology</div>
+        <h2>How NewsLens thinks</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">A</div>
+          <h3>Linguistic analysis</h3>
+          <p>Detects sensationalist language, excessive punctuation, emotional manipulation, and unverified superlatives common in misleading content.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">B</div>
+          <h3>TF-IDF vectorisation</h3>
+          <p>Converts text into weighted n-gram features, measuring which word patterns most strongly correlate with real vs. fabricated reporting.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">C</div>
+          <h3>Logistic classifier</h3>
+          <p>A trained logistic regression model assigns a calibrated probability score, giving you confidence percentages rather than a binary verdict.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="history-section" id="history">
+      <div class="section-header">
+        <div class="section-eyebrow">Session</div>
+        <h2>Your recent checks</h2>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="history-empty">No checks yet. Paste a headline above to get started.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="logo-name small">◈ NewsLens</span>
+      <span class="footer-note">For educational purposes. Always verify news through multiple trusted sources.</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
